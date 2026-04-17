@@ -48,6 +48,16 @@ services:
     networks:
       - db-network
 
+  cbr-exporter:
+    build:
+      context: ./cbr-exporter
+    container_name: cbr-exporter
+    restart: always
+    ports:
+      - "8001:8000"
+    networks:
+      - db-network
+
 networks:
   db-network:
     driver: bridge
